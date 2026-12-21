@@ -208,7 +208,6 @@ const wishesList = document.getElementById('wishesList');
 const unlockWishesBtn = document.getElementById('unlockWishesBtn');
 const clearWishesBtn = document.getElementById('clearWishesBtn');
 
-// 🔴 حطي لينك Google Apps Script Web App هنا بين علامتي التنصيص
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0EoEz_w45ptEC7DSxHqh_vYX-UCtt79sv5NCr4J11SCAeqathR2TiayI-IXLh75p6vA/exec';
 
 // غيّري الباسورد هنا لأي كلمة أو أرقام تحبيها
