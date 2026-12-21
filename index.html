@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 3rd Birthday Saged &amp; Masa! 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Song -->
+  <audio id="bgMusic" loop>
+    <source src="النهاردة عيد ميلاد _  حمادة هلال(MP3_160K).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Welcome Overlay -->
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-box">
+      <div class="dancing-emoji">🥳🎂🎈</div>
+      <h1>Saged &amp; Masa's Surprise is Ready!</h1>
+      <p>Tap the button to start the party and music</p>
+      <button id="startPartyBtn" class="party-btn">Start the Party! 🎉</button>
+    </div>
+  </div>
+
+  <!-- Floating Music Toggle Button -->
+  <button id="musicToggle" class="music-toggle" title="Play / Pause Music">🔊</button>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1 class="bounce-text">Happy 3rd Birthday Saged &amp; Masa! 🎈</h1>
+    <p class="subtitle">3 years of joy, laughter, and magic... Click through their story!</p>
+
+    <div class="hero-photo-frame">
+      <img src="saged & masa-3.jpeg" alt="Saged and Masa Birthday">
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Life Movie / Interactive Step-by-Step Stages -->
+    <section class="story-section">
+      <h2 class="section-title">🎬 Saged &amp; Masa's Life Movie</h2>
+
+      <div class="timeline-stack">
+
+        <!-- Stage 1: First Born -->
+        <div class="story-card card-pink" id="section-0">
+          <div class="badge">The Day You Were Born 🌟</div>
+          <h3>Saged &amp; Masa - Our First Days</h3>
+          <p>The sweetest moment when you both arrived and filled our home with love.</p>
+
+          <button class="reveal-btn step-btn" data-stage="stage-0" data-next="section-masa">Show Photo 1 🎁</button>
+
+          <div id="stage-0" class="twin-photos">
+            <div class="twin-box girl-border photo-step">
+              <span class="name-tag girl-tag">Masa 💖</span>
+              <img src="masa-0.jpeg" alt="Masa Newborn">
+            </div>
+            <div class="twin-box boy-border photo-step">
+              <span class="name-tag boy-tag">Saged 💙</span>
+              <img src="saged-0.jpeg" alt="Saged Newborn">
+            </div>
+          </div>
+
+          <button class="next-stage-btn hidden-btn" data-next="section-masa">Next Chapter: Masa's Moments ➡️</button>
+        </div>
+
+        <!-- Stage 2: Masa -->
+        <div class="story-card card-pink" id="section-masa">
+          <div class="badge">Sweet Princess 💖</div>
+          <h3>Masa's Cute Moments</h3>
+          <p>Every smile, every giggle, and every sweet step along the way.</p>
+
+          <button class="reveal-btn step-btn" data-stage="stage-masa" data-next="section-saged">Show Photo 1 🎁</button>
+
+          <div id="stage-masa" class="twin-photos">
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 1 💖</span><img src="masa-1.jpeg" alt="Masa 1"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 2 💖</span><img src="masa-2.jpeg" alt="Masa 2"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 3 💖</span><img src="masa-3.jpeg" alt="Masa 3"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 4 💖</span><img src="masa-4.jpeg" alt="Masa 4"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 5 💖</span><img src="masa-5.jpeg" alt="Masa 5"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 6 💖</span><img src="masa-6.jpeg" alt="Masa 6"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 7 💖</span><img src="masa-7.jpeg" alt="Masa 7"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Masa 8 💖</span><img src="masa-8.jpeg" alt="Masa 8"></div>
+          </div>
+
+          <button class="next-stage-btn hidden-btn" data-next="section-saged">Next Chapter: Saged's Moments ➡️</button>
+        </div>
+
+        <!-- Stage 3: Saged -->
+        <div class="story-card card-blue" id="section-saged">
+          <div class="badge">Little Superstar 💙</div>
+          <h3>Saged's Cute Moments</h3>
+          <p>Growing up strong, playful, and always lighting up every room.</p>
+
+          <button class="reveal-btn step-btn" data-stage="stage-saged" data-next="section-together">Show Photo 1 🎁</button>
+
+          <div id="stage-saged" class="twin-photos">
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 1 💙</span><img src="saged-1.jpeg" alt="Saged 1"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 2 💙</span><img src="saged-2.jpeg" alt="Saged 2"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 3 💙</span><img src="saged-3.jpeg" alt="Saged 3"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 4 💙</span><img src="saged-4.jpeg" alt="Saged 4"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 5 💙</span><img src="saged-5.jpeg" alt="Saged 5"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 6 💙</span><img src="saged-6.jpeg" alt="Saged 6"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 7 💙</span><img src="saged-7.jpeg" alt="Saged 7"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged 8 💙</span><img src="saged-8.jpeg" alt="Saged 8"></div>
+          </div>
+
+          <button class="next-stage-btn hidden-btn" data-next="section-together">Next Chapter: Together Forever ➡️</button>
+        </div>
+
+        <!-- Stage 4: Together -->
+        <div class="story-card card-green" id="section-together">
+          <div class="badge">Better Together 👑</div>
+          <h3>Saged &amp; Masa Side by Side</h3>
+          <p>Double the love, double the laughter, and best friends forever!</p>
+
+          <button class="reveal-btn step-btn" data-stage="stage-together" data-next="section-cake">Show Photo 1 🎁</button>
+
+          <div id="stage-together" class="twin-photos">
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged &amp; Masa 1 💖💙</span><img src="saged & masa-1.jpeg" alt="Saged and Masa 1"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Saged &amp; Masa 2 💖💙</span><img src="saged & masa-2.jpeg" alt="Saged and Masa 2"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged &amp; Masa 3 💖💙</span><img src="saged & masa-3.jpeg" alt="Saged and Masa 3"></div>
+            <div class="twin-box girl-border photo-step"><span class="name-tag girl-tag">Saged &amp; Masa 4 💖💙</span><img src="saged & masa-4.jpeg" alt="Saged and Masa 4"></div>
+            <div class="twin-box boy-border photo-step"><span class="name-tag boy-tag">Saged &amp; Masa 5 💖💙</span><img src="saged & masa-5.jpeg" alt="Saged and Masa 5"></div>
+          </div>
+
+          <button class="next-stage-btn hidden-btn" data-next="section-cake">Go to the Birthday Cake! 🎂➡️</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 1. Interactive Birthday Cake -->
+    <section class="cake-section" id="section-cake">
+      <h2 class="section-title">🎂 Make a Wish, Saged &amp; Masa!</h2>
+      <p>Tap the button or each candle to blow them out one by one!</p>
+
+      <div class="cake-container">
+        <div class="candles">
+          <div class="candle"><div class="flame" id="flame1"></div></div>
+          <div class="candle"><div class="flame" id="flame2"></div></div>
+          <div class="candle"><div class="flame" id="flame3"></div></div>
+        </div>
+        <div class="cake-top"><div class="frosting-drip"></div></div>
+        <div class="cake-middle"><span class="cake-name">Masa &amp; Saged</span></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <button id="blowCandlesBtn" class="party-btn">Blow Out the Candles! 💨</button>
+      <p id="wishMessage" class="wish-message hidden-text">🎉 Happy 3rd Birthday Saged &amp; Masa! All your dreams come true! ✨</p>
+    </section>
+
+    <!-- 2. Upgraded Cinema Slideshow -->
+    <section class="slideshow-section" id="section-slideshow">
+      <h2 class="section-title">🎬 Cinema Memory Show</h2>
+      <p>Sit back, enjoy the music, and relive every magical moment!</p>
+
+      <div class="cinema-frame">
+        <div class="progress-bar-container">
+          <div id="slideProgress" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="cinema-stage">
+          <div class="slide-item active-slide"><img src="masa-0.jpeg" alt="Masa Newborn"><div class="slide-caption">Masa - First Day 🌟</div></div>
+          <div class="slide-item"><img src="saged-0.jpeg" alt="Saged Newborn"><div class="slide-caption">Saged - First Day 🌟</div></div>
+          <div class="slide-item"><img src="saged & masa-1.jpeg" alt="Saged and Masa 1"><div class="slide-caption">Saged &amp; Masa Together 💖💙</div></div>
+          <div class="slide-item"><img src="saged & masa-2.jpeg" alt="Saged and Masa 2"><div class="slide-caption">Saged &amp; Masa Together 💖💙</div></div>
+          <div class="slide-item"><img src="masa-1.jpeg" alt="Masa 1"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-1.jpeg" alt="Saged 1"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="masa-2.jpeg" alt="Masa 2"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-2.jpeg" alt="Saged 2"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="masa-3.jpeg" alt="Masa 3"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-3.jpeg" alt="Saged 3"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="masa-4.jpeg" alt="Masa 4"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-4.jpeg" alt="Saged 4"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="masa-5.jpeg" alt="Masa 5"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-5.jpeg" alt="Saged 5"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="masa-6.jpeg" alt="Masa 6"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-6.jpeg" alt="Saged 6"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="masa-7.jpeg" alt="Masa 7"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-7.jpeg" alt="Saged 7"><div class="slide-caption">Saged 💙</div></div>
+         <div class="slide-item"><img src="masa-8.jpeg" alt="Masa 8"><div class="slide-caption">Masa 💖</div></div>
+          <div class="slide-item"><img src="saged-8.jpeg" alt="Saged 8"><div class="slide-caption">Saged 💙</div></div>
+          <div class="slide-item"><img src="saged & masa-3.jpeg" alt="Saged and Masa 3"><div class="slide-caption">Happy Birthday Saged &amp; Masa! 🎂</div></div>
+          <div class="slide-item"><img src="saged & masa-4.jpeg" alt="Saged and Masa 4"><div class="slide-caption">Best Friends Forever 💖💙</div></div>
+          <div class="slide-item"><img src="saged & masa-5.jpeg" alt="Saged and Masa 5"><div class="slide-caption">Saged &amp; Masa Together 💖💙</div></div>
+        </div>
+
+        <div class="cinema-controls">
+          <button id="prevSlideBtn" class="ctrl-btn">⏮️ Prev</button>
+          <button id="pauseSlideBtn" class="ctrl-btn">⏸️ Pause</button>
+          <button id="nextSlideBtn" class="ctrl-btn">Next ⏭️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Birthday Wish Card & New Year Message Box -->
+    <section class="wish-card-section">
+      <div class="wish-card">
+        <div class="dancing-emoji">👑🎁🎉</div>
+        <h2>To Our Dearest Saged &amp; Masa</h2>
+        <p class="card-text">
+          You two brought double the love, double the laughter, and double the magic into our lives.
+          May you always grow up happy, healthy, and side by side!
+        </p>
+        <button id="hugBtn" class="party-btn hug-btn">Add a Little Love! 💖✨</button>
+
+        <!-- New Year Message Box -->
+        <div class="message-box">
+          <h3>✨ Write Your Wish for the New Year!</h3>
+          <p>Leave a sweet message for Saged &amp; Masa to read when they grow up!</p>
+          <input type="text" id="senderName" class="msg-input" placeholder="Your name (e.g., Mama, Baba, Auntie)..." />
+          <textarea id="wishText" class="msg-textarea" rows="3" placeholder="What do you wish for Saged &amp; Masa in the new year?"></textarea>
+          <button id="sendWishBtn" class="party-btn save-wish-btn">Send Wish 💌</button>
+
+                    <!-- رسالة ثابتة منك مش بتتمسح أبداً -->
+          <div class="saved-wish-item dev-wish">
+            <strong>👑 From the Creator (Always Here)</strong>
+            <p>Happy 3rd Birthday Saged &amp; Masa! Wishing you a lifetime full of love, joy, and magic! ❤️</p>
+          </div>
+
+          <!-- زرار إظهار باقي الرسائل بباسورد -->
+          <div class="secret-wishes-area">
+            <button id="unlockWishesBtn" class="ctrl-btn unlock-btn">🔒 View Guests' Wishes (Password)</button>
+            <button id="clearWishesBtn" class="ctrl-btn clear-btn hidden-btn">🗑️ Clear Saved Wishes</button>
+          </div>
+
+          <!-- هنا هتظهر رسائل الناس لما الباسورد يتكتب صح -->
+          <div id="wishesList" class="wishes-list hidden-wishes"></div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Made with love for Saged &amp; Masa ❤️ | Happy Birthday 2026</p>
+  </footer>
+
+  <!-- Confetti Container -->
+  <div id="confettiContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

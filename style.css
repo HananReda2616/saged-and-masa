@@ -1,0 +1,790 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  background: linear-gradient(135deg, #fff6e5 0%, #ffe6f0 50%, #e0f7fa 100%);
+  color: #333;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Welcome Overlay */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 105, 180, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.welcome-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-box {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 90%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  border: 6px solid #ffd166;
+}
+
+.dancing-emoji {
+  font-size: 4rem;
+  animation: dance 1s infinite alternate ease-in-out;
+  margin-bottom: 1rem;
+}
+
+.welcome-box h1 {
+  color: #ff4d6d;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-box p {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+  color: #555;
+}
+
+/* Buttons */
+.party-btn {
+  background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.25rem;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.party-btn:hover {
+  transform: scale(1.06);
+}
+
+.party-btn:active {
+  transform: scale(0.95);
+}
+
+/* Floating Audio Button */
+.music-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+}
+
+.bounce-text {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: #ff4d6d;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #ffd166;
+  animation: float 3s infinite ease-in-out;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: #555;
+  margin: 0.5rem 0 2rem;
+}
+
+.hero-photo-frame {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 12px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  border: 5px dashed #4cc9f0;
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  max-height: 500px;
+  height: auto;
+  object-fit: contain;
+  background: #fff5f8;
+  border-radius: 18px;
+  display: block;
+}
+
+/* Main Container */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: #3a86ff;
+  margin: 2rem 0 1.5rem;
+}
+
+/* Full-Width Stacked Stages */
+.timeline-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.story-card {
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  border-radius: 35px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  border-bottom: 10px solid transparent;
+}
+
+.card-pink { border-color: #ff758f; }
+.card-blue { border-color: #4cc9f0; }
+.card-green { border-color: #06d6a0; }
+
+.badge {
+  display: inline-block;
+  background: #ffd166;
+  color: #333;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 25px;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.story-card h3 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: #ff4d6d;
+  margin: 0.4rem 0;
+}
+
+.story-card p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+/* Step Reveal & Next Stage Buttons */
+.reveal-btn {
+  margin-top: 10px;
+  background: linear-gradient(45deg, #3a86ff, #4cc9f0);
+  color: white;
+  border: none;
+  padding: 15px 32px;
+  border-radius: 40px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(58, 134, 255, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.reveal-btn:hover {
+  transform: scale(1.06);
+}
+
+.next-stage-btn {
+  margin-top: 2rem;
+  background: linear-gradient(45deg, #06d6a0, #3a86ff);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 40px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(6, 214, 160, 0.35);
+  animation: pulse 1.5s infinite;
+}
+
+.hidden-btn {
+  display: none;
+}
+
+/* Twin Photos Grid */
+.twin-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.photo-step {
+  display: none;
+}
+
+.photo-step.shown {
+  display: block;
+  animation: popIn 0.55s ease forwards;
+}
+
+.twin-box {
+  background: #f8f9fa;
+  border-radius: 24px;
+  padding: 12px;
+  text-align: center;
+  border: 5px solid transparent;
+}
+
+.boy-border { border-color: #4cc9f0; }
+.girl-border { border-color: #ff758f; }
+
+.name-tag {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 4px 18px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.boy-tag { background: #3a86ff; }
+.girl-tag { background: #ff4d6d; }
+
+.twin-box img {
+  width: 100%;
+  height: 400px;
+  object-fit: contain;
+  background: #f8f9fa;
+  border-radius: 16px;
+  display: block;
+}
+
+/* 1. Big Cake with Masa & Saged */
+.cake-section {
+  text-align: center;
+  background: white;
+  border-radius: 35px;
+  padding: 3rem 1.5rem;
+  margin-top: 3.5rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  border: 6px solid #ffd166;
+}
+
+.cake-container {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+  margin: 4.5rem auto 2.5rem;
+}
+
+.candles {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: -6px;
+  position: relative;
+  z-index: 3;
+}
+
+.candle {
+  width: 18px;
+  height: 62px;
+  background: repeating-linear-gradient(45deg, #4cc9f0, #4cc9f0 8px, #ffffff 8px, #ffffff 16px);
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.candle.fly-bounce {
+  animation: candleFly 0.8s ease-in-out forwards;
+}
+
+.flame {
+  width: 24px;
+  height: 36px;
+  background: radial-gradient(circle at bottom, #fff 15%, #ffd166 55%, #ff4d6d 95%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  top: -38px;
+  left: -3px;
+  animation: flicker 0.35s infinite alternate;
+  box-shadow: 0 0 22px #ffd166;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.flame.off {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.cake-top {
+  width: 240px;
+  height: 60px;
+  background: #ff8fa3;
+  border-radius: 22px 22px 0 0;
+  margin: 0 auto;
+  border-top: 14px solid #fff;
+  position: relative;
+}
+
+.frosting-drip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: radial-gradient(circle at 12px 0, #fff 12px, transparent 13px) repeat-x;
+  background-size: 24px 20px;
+}
+
+.cake-middle {
+  width: 290px;
+  height: 78px;
+  background: linear-gradient(180deg, #ffe08a 0%, #ffd166 100%);
+  border-radius: 16px 16px 0 0;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 6px solid #fff;
+}
+
+.cake-name {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ff4d6d;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 6px 20px;
+  border-radius: 20px;
+  border: 3px dashed #ff4d6d;
+}
+
+.cake-bottom {
+  width: 330px;
+  max-width: 100%;
+  height: 78px;
+  background: linear-gradient(180deg, #ff5d7a 0%, #ff4d6d 100%);
+  border-radius: 14px 14px 18px 18px;
+  margin: 0 auto;
+  border-top: 8px solid #fff;
+}
+
+.cake-plate {
+  width: 360px;
+  max-width: 105%;
+  height: 18px;
+  background: #e0e7ff;
+  border-radius: 50%;
+  margin: -4px auto 0;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.wish-message {
+  margin-top: 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ff4d6d;
+  animation: popIn 0.5s ease forwards;
+}
+
+.hidden-text {
+  display: none;
+}
+
+/* 2. Upgraded Cinema Slideshow */
+.slideshow-section {
+  text-align: center;
+  margin-top: 3.5rem;
+}
+
+.cinema-frame {
+  max-width: 860px;
+  margin: 1.5rem auto 0;
+  background: #1a1a2e;
+  padding: 18px;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  border: 6px solid #ffd166;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4d6d, #ffd166, #4cc9f0);
+  border-radius: 10px;
+  transition: width 0.1s linear;
+}
+
+.cinema-stage {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: #0f172a;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.slide-item {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide-item.active-slide {
+  display: block;
+  animation: cinemaFade 0.6s ease;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: kenBurns 4s ease-out forwards;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 8px 24px;
+  border-radius: 25px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.cinema-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.ctrl-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 2px solid #ffd166;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ctrl-btn:hover {
+  background: #ffd166;
+  color: #1a1a2e;
+  transform: scale(1.05);
+}
+
+/* 3. Wish Card & New Year Message Box */
+.wish-card-section {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+
+.wish-card {
+  max-width: 850px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #fff0f5, #e0f7fa);
+  padding: 3rem 2rem;
+  border-radius: 35px;
+  border: 6px solid #ff758f;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.wish-card h2 {
+  color: #ff4d6d;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom: 1rem;
+}
+
+.card-text {
+  font-size: 1.25rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+}
+
+.hug-btn {
+  background: linear-gradient(45deg, #3a86ff, #06d6a0);
+}
+
+.message-box {
+  margin-top: 2.5rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 25px;
+  border: 4px dashed #4cc9f0;
+  text-align: center;
+}
+
+.message-box h3 {
+  color: #3a86ff;
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.message-box p {
+  color: #666;
+  margin-bottom: 1.2rem;
+}
+
+.msg-input,
+.msg-textarea {
+  width: 100%;
+  max-width: 600px;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  border: 3px solid #e0e7ff;
+  border-radius: 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  outline: none;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.msg-input:focus,
+.msg-textarea:focus {
+  border-color: #ff4d6d;
+}
+
+.save-wish-btn {
+  margin-top: 5px;
+  padding: 12px 30px;
+}
+
+.wishes-list {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.saved-wish-item {
+  background: #fff6e5;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border-left: 6px solid #ff4d6d;
+  text-align: left;
+  animation: popIn 0.4s ease;
+}
+
+.saved-wish-item strong {
+  color: #ff4d6d;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #ff4d6d;
+}
+
+/* Confetti & Hearts */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  z-index: 5000;
+  animation: fall linear forwards;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  font-size: 2rem;
+  z-index: 6000;
+  pointer-events: none;
+  animation: riseHeart 3s ease-in forwards;
+}
+
+/* Animations */
+@keyframes dance {
+  0% { transform: rotate(-10deg) scale(1); }
+  100% { transform: rotate(10deg) scale(1.15); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes cinemaFade {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(1.12) rotate(3deg); }
+}
+
+@keyframes candleFly {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-50px) rotate(-14deg) scale(1.12); }
+  70% { transform: translateY(-22px) rotate(8deg) scale(1.05); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes fall {
+  to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes riseHeart {
+  to { transform: translateY(-105vh) rotate(25deg); opacity: 0; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 700px) {
+  .twin-photos {
+    grid-template-columns: 1fr;
+  }
+  .twin-box img {
+    height: 320px;
+  }
+  .cinema-stage {
+    height: 330px;
+  }
+  .slide-caption {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+  .cake-container {
+    transform: scale(0.9);
+  }
+}
+/* الزرار لما يتحرك جوه شبكة الصور في مكان الصورة الجاية */
+.twin-photos .step-btn {
+  width: 100%;
+  min-height: 220px;
+  border-radius: 24px;
+  border: 4px dashed #3a86ff;
+  background: linear-gradient(135deg, #e0f2fe, #fff0f5);
+  color: #ff4d6d;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 20px rgba(58, 134, 255, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  margin-top: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.twin-photos .step-btn:hover {
+  transform: scale(1.03);
+  background: linear-gradient(135deg, #bae6fd, #ffe4ec);
+}
+/* رسالة الديفلوبر الثابتة */
+.dev-wish {
+  background: linear-gradient(135deg, #ffe0f0, #e0f7fa) !important;
+  border-left: 6px solid #3a86ff !important;
+  max-width: 600px;
+  margin: 1.5rem auto 1rem;
+}
+
+/* منطقة الباسورد */
+.secret-wishes-area {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.unlock-btn {
+  background: #3a86ff !important;
+  border-color: #3a86ff !important;
+  color: #fff !important;
+}
+
+.clear-btn {
+  background: #ff4d6d !important;
+  border-color: #ff4d6d !important;
+  color: #fff !important;
+}
+
+.hidden-wishes {
+  display: none !important;
+}
