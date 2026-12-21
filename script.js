@@ -52,27 +52,22 @@ stepButtons.forEach((btn) => {
 
   btn.addEventListener('click', () => {
     if (currentPhotoIndex < photos.length) {
-      // إظهار الصورة الحالية
       photos[currentPhotoIndex].classList.add('shown');
       currentPhotoIndex++;
       launchConfetti(15);
 
       if (currentPhotoIndex < photos.length) {
-        // تحديث نص الزرار ونقله لمكان الصورة الجاية
         btn.textContent = `Show Photo ${currentPhotoIndex + 1} of ${photos.length} 🎁`;
         stageContainer.insertBefore(btn, photos[currentPhotoIndex]);
 
-        // بعد ثانيتين بالظبط يعمل سكرول ناعم للزرار عشان يكون في نص الشاشة
         setTimeout(() => {
           btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 2000);
       } else {
-        // لما كل الصور تظهر: إخفاء الزرار وإظهار زرار Next Chapter
         btn.style.display = 'none';
         if (nextStageBtn) {
           nextStageBtn.classList.remove('hidden-btn');
 
-          // بعد ثانيتين بالظبط يعمل سكرول ناعم لزرار Next Chapter
           setTimeout(() => {
             nextStageBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 2000);
@@ -82,7 +77,6 @@ stepButtons.forEach((btn) => {
     }
   });
 });
-
 
 // Smooth Scroll to Next Stage
 const nextStageButtons = document.querySelectorAll('.next-stage-btn');
@@ -169,7 +163,7 @@ const slideProgress = document.getElementById('slideProgress');
 let currentSlideIndex = 0;
 let isSlidePaused = false;
 let progress = 0;
-const slideDuration = 3500; // 3.5 seconds per slide
+const slideDuration = 3500;
 const tick = 100;
 
 function showSlide(index) {
@@ -206,7 +200,7 @@ hugBtn.addEventListener('click', () => {
   launchConfetti(30);
 });
 
-// ===== 4. New Year Wish Message Box (محمي بباسورد) =====
+// ===== 4. New Year Wish Message Box (مربوط بـ Google Sheets + محمي بباسورد) =====
 const senderName = document.getElementById('senderName');
 const wishText = document.getElementById('wishText');
 const sendWishBtn = document.getElementById('sendWishBtn');
@@ -214,42 +208,72 @@ const wishesList = document.getElementById('wishesList');
 const unlockWishesBtn = document.getElementById('unlockWishesBtn');
 const clearWishesBtn = document.getElementById('clearWishesBtn');
 
+// 🔴 حطي لينك Google Apps Script Web App هنا بين علامتي التنصيص
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0EoEz_w45ptEC7DSxHqh_vYX-UCtt79sv5NCr4J11SCAeqathR2TiayI-IXLh75p6vA/exec';
+
 // غيّري الباسورد هنا لأي كلمة أو أرقام تحبيها
 const SECRET_PASSWORD = '2026';
 
 let wishesUnlocked = false;
 
-function renderWishes() {
-  const saved = JSON.parse(localStorage.getItem('sagedMasaWishes') || '[]');
-  wishesList.innerHTML = '';
-  if (saved.length === 0) {
-    wishesList.innerHTML = '<p style="color:#888; margin-top:10px;">No guest wishes yet!</p>';
-    return;
+async function renderWishes() {
+  wishesList.innerHTML = '<p style="color:#888; margin-top:10px;">Loading wishes... ⏳</p>';
+  try {
+    const res = await fetch(SCRIPT_URL);
+    const saved = await res.json();
+    wishesList.innerHTML = '';
+
+    if (!saved || saved.length === 0) {
+      wishesList.innerHTML = '<p style="color:#888; margin-top:10px;">No guest wishes yet!</p>';
+      return;
+    }
+
+    saved.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'saved-wish-item';
+      div.innerHTML = `<strong>💌 ${item.name || 'A Loving Heart'}</strong><p>${item.message}</p>`;
+      wishesList.appendChild(div);
+    });
+  } catch (err) {
+    console.error('Error loading wishes:', err);
+    wishesList.innerHTML = '<p style="color:#e63946; margin-top:10px;">Could not load wishes. Check the script URL! ❌</p>';
   }
-  saved.forEach((item) => {
-    const div = document.createElement('div');
-    div.className = 'saved-wish-item';
-    div.innerHTML = `<strong>💌 ${item.name}</strong><p>${item.text}</p>`;
-    wishesList.appendChild(div);
-  });
 }
 
-// إرسال رسالة جديدة
-sendWishBtn.addEventListener('click', () => {
+// إرسال رسالة جديدة وحفظها في Google Sheet
+sendWishBtn.addEventListener('click', async () => {
   const name = senderName.value.trim() || 'A Loving Heart';
   const text = wishText.value.trim();
   if (!text) return;
 
-  const saved = JSON.parse(localStorage.getItem('sagedMasaWishes') || '[]');
-  saved.unshift({ name, text });
-  localStorage.setItem('sagedMasaWishes', JSON.stringify(saved));
+  sendWishBtn.disabled = true;
+  const originalText = sendWishBtn.textContent;
+  sendWishBtn.textContent = 'Sending... ⏳';
 
-  senderName.value = '';
-  wishText.value = '';
-  renderWishes();
-  launchHearts(15);
-  launchConfetti(25);
-  alert('Your wish has been saved privately! 💖');
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, message: text })
+    });
+
+    senderName.value = '';
+    wishText.value = '';
+    launchHearts(15);
+    launchConfetti(25);
+    alert('Your wish has been saved! 💖');
+
+    if (wishesUnlocked) {
+      renderWishes();
+    }
+  } catch (err) {
+    console.error('Error sending wish:', err);
+    alert('Something went wrong, please try again! ❌');
+  } finally {
+    sendWishBtn.disabled = false;
+    sendWishBtn.textContent = originalText;
+  }
 });
 
 // فتح أو قفل الرسائل بالباسورد
@@ -258,10 +282,10 @@ unlockWishesBtn.addEventListener('click', () => {
     const entered = prompt('Enter the password to view the wishes:');
     if (entered === SECRET_PASSWORD) {
       wishesUnlocked = true;
-      renderWishes();
       wishesList.classList.remove('hidden-wishes');
       clearWishesBtn.classList.remove('hidden-btn');
       unlockWishesBtn.textContent = '🔒 Hide Wishes';
+      renderWishes();
     } else if (entered !== null) {
       alert('Wrong password! ❌');
     }
@@ -273,14 +297,10 @@ unlockWishesBtn.addEventListener('click', () => {
   }
 });
 
-// زرار مسح الرسائل اللي جربتيها
+// زرار مسح الرسائل (بيمسح من Google Sheet مباشرةً لو حابة تمسحي صفوف)
 clearWishesBtn.addEventListener('click', () => {
-  if (confirm('Are you sure you want to delete all saved guest wishes?')) {
-    localStorage.removeItem('sagedMasaWishes');
-    renderWishes();
-  }
+  alert('To delete wishes, open your Google Sheet and delete the rows you want! 📋');
 });
-
 
 // Helper Functions: Hearts & Confetti
 function launchHearts(amount = 20) {
