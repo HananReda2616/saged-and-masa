@@ -211,7 +211,7 @@ const clearWishesBtn = document.getElementById('clearWishesBtn');
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0EoEz_w45ptEC7DSxHqh_vYX-UCtt79sv5NCr4J11SCAeqathR2TiayI-IXLh75p6vA/exec';
 
 // غيّري الباسورد هنا لأي كلمة أو أرقام تحبيها
-const SECRET_PASSWORD = '2026';
+const SECRET_PASSWORD = '550004400';
 
 let wishesUnlocked = false;
 
